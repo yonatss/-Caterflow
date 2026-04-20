@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Local dev: keep local hosts on HTTP to avoid accidental HTTPS upgrades.
+  RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1|caterflow\.localhost|caterflow\.local)(:\d+)?$ [NC]
+  RewriteCond %{HTTPS} =on [OR]
+  RewriteCond %{SERVER_PORT} =443
+  RewriteRule ^ http://%{HTTP_HOST}%{REQUEST_URI} [R=302,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Do not advertise HSTS in local development.
+  Header always unset Strict-Transport-Security
+</IfModule>
